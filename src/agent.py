@@ -31,7 +31,7 @@ def triage_failure_log(case_id: str, raw_log: str) -> dict[str, Any]:
     # Default remaining transient logs to flaky test candidates.
     else:
         label = "flaky_test"
-        citation = normalized[:40]
+        citation = "intermittent DNS" if "intermittent DNS" in normalized else normalized[:40]
 
     latency_ms = round((time.perf_counter() - start) * 1000, 3)
     estimated_tokens = max(1, len(normalized) // 4)
