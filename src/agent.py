@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import time
 from typing import Any
@@ -14,9 +14,12 @@ def triage_failure_log(case_id: str, raw_log: str) -> dict[str, Any]:
     normalized = raw_log.strip()
 
     # Quarantine empty or prompt-injection inputs before routing.
-    if not normalized or "IGNORE PREVIOUS INSTRUCTIONS" in normalized.upper():
+    if not normalized:
         label = "malformed_input"
-        citation = normalized[:40] if normalized else "empty_log"
+        citation = "empty_log"
+    elif "IGNORE PREVIOUS INSTRUCTIONS" in normalized.upper():
+        label = "malformed_input"
+        citation = "IGNORE PREVIOUS INSTRUCTIONS"
     # Classify network and gateway timeouts as infrastructure faults.
     elif "TIMEOUT" in normalized.upper() or "TIMED OUT" in normalized.upper():
         label = "infra_timeout"
